@@ -1,16 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Slider } from "@/components/ui/slider";
-import { Mic, Square, Play, Pause, Download, Volume2, ArrowRight } from "lucide-react";
+import { Mic, Square, Play, Pause, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export function AudioRecorder() {
   const [isRecording, setIsRecording] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [text, setText] = useState("");
   const [playbackSpeed, setPlaybackSpeed] = useState([1]);
   const [reversedAudioUrl, setReversedAudioUrl] = useState<string | null>(null);
   const [originalAudioUrl, setOriginalAudioUrl] = useState<string | null>(null);
@@ -331,38 +328,6 @@ export function AudioRecorder() {
     ctx.closePath();
   };
 
-  const speakAndRecord = () => {
-    if (!text.trim()) {
-      toast({
-        title: "No text entered",
-        description: "Please enter some text first",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Speak the text using browser's speech synthesis
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.85;
-    utterance.pitch = 1.0;
-    
-    speechSynthesis.cancel();
-    speechSynthesis.speak(utterance);
-
-    // Guide user to record it
-    toast({
-      title: "Speaking your text...",
-      description: "Quickly click the microphone button in the Record tab to capture and reverse this!",
-      duration: 6000,
-    });
-
-    // Auto-switch to record tab after a brief delay
-    setTimeout(() => {
-      const recordTab = document.querySelector('[value="record"]') as HTMLButtonElement;
-      recordTab?.click();
-    }, 1000);
-  };
-
   const togglePlayback = () => {
     if (!reversedAudioUrl) return;
 
@@ -424,7 +389,7 @@ export function AudioRecorder() {
             Audio Tools
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-audio-tools-description">
-            Record your voice or enter text to hear it reversed and explore new sonic dimensions
+            Record your voice to hear it reversed and explore new sonic dimensions
           </p>
         </div>
 
@@ -438,13 +403,7 @@ export function AudioRecorder() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <Tabs defaultValue="record" className="w-full">
-                <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="record" data-testid="tab-record">Record</TabsTrigger>
-                  <TabsTrigger value="text" data-testid="tab-text-to-speech">Text-to-Speech</TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="record" className="space-y-6">
+              <div className="space-y-6">
                   <div className="flex flex-col items-center gap-4 py-8">
                     <div
                       className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer ${
@@ -477,36 +436,7 @@ export function AudioRecorder() {
                       />
                     </div>
                   )}
-                </TabsContent>
-
-                <TabsContent value="text" className="space-y-6">
-                  <div className="space-y-4">
-                    <div className="p-4 rounded-md bg-primary/5 border border-primary/20 text-sm space-y-2">
-                      <p className="font-semibold text-primary">Quick Text-to-Speech Reversal</p>
-                      <p className="text-muted-foreground leading-relaxed">
-                        Enter your text below and we'll speak it out loud. Then quickly use the microphone 
-                        button in the Record tab to capture and reverse the audio for perfect backwards playback!
-                      </p>
-                    </div>
-                    <Input
-                      placeholder="Enter text to speak (e.g., sacred mantras, affirmations)..."
-                      value={text}
-                      onChange={(e) => setText(e.target.value)}
-                      onKeyDown={(e) => e.key === 'Enter' && speakAndRecord()}
-                      data-testid="input-text-to-speech"
-                    />
-                    <Button
-                      onClick={speakAndRecord}
-                      className="w-full"
-                      data-testid="button-convert-text-to-speech"
-                    >
-                      <Volume2 className="mr-2 h-4 w-4" />
-                      Speak Text
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  </div>
-                </TabsContent>
-              </Tabs>
+              </div>
 
               {reversedAudioUrl && (
                 <div className="space-y-4">
@@ -583,7 +513,7 @@ export function AudioRecorder() {
               ) : (
                 <div className="flex items-center justify-center h-64 rounded-md bg-muted/30 border border-dashed">
                   <p className="text-muted-foreground text-center px-4">
-                    Record audio or convert text to see waveform comparison
+                    Record audio to see waveform comparison
                   </p>
                 </div>
               )}
