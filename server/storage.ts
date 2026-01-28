@@ -99,7 +99,12 @@ export class MemStorage implements IStorage {
 
     sounds.forEach((sound) => {
       const id = randomUUID();
-      this.sacredSounds.set(id, { ...sound, id });
+      this.sacredSounds.set(id, { 
+        ...sound, 
+        id,
+        imageUrl: sound.imageUrl ?? null,
+        frequency: sound.frequency ?? null
+      });
     });
 
     // Teachings
@@ -402,6 +407,7 @@ When these cross-cultural sounds are reversed, they often reveal similar harmoni
           ...teachingData,
           soundId,
           id,
+          order: teaching.order ?? 0,
         });
       }
     });
@@ -436,7 +442,12 @@ When these cross-cultural sounds are reversed, they often reveal similar harmoni
 
   async createSacredSound(insertSound: InsertSacredSound): Promise<SacredSound> {
     const id = randomUUID();
-    const sound: SacredSound = { ...insertSound, id };
+    const sound: SacredSound = { 
+      ...insertSound, 
+      id,
+      imageUrl: insertSound.imageUrl ?? null,
+      frequency: insertSound.frequency ?? null
+    };
     this.sacredSounds.set(id, sound);
     return sound;
   }
@@ -458,7 +469,12 @@ When these cross-cultural sounds are reversed, they often reveal similar harmoni
 
   async createTeaching(insertTeaching: InsertTeaching): Promise<Teaching> {
     const id = randomUUID();
-    const teaching: Teaching = { ...insertTeaching, id };
+    const teaching: Teaching = { 
+      ...insertTeaching, 
+      id,
+      soundId: insertTeaching.soundId ?? null,
+      order: insertTeaching.order ?? 0
+    };
     this.teachings.set(id, teaching);
     return teaching;
   }
