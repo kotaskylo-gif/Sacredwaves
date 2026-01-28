@@ -2,26 +2,33 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
-import { Mic, Square, Play, Pause, Download } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Mic, Square, Play, Pause, Download, Upload } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export function AudioRecorder() {
   const [isRecording, setIsRecording] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState([1]);
+  const [pitchShift, setPitchShift] = useState([0]);
   const [reversedAudioUrl, setReversedAudioUrl] = useState<string | null>(null);
   const [originalAudioUrl, setOriginalAudioUrl] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
   
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
+  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const gainNodeRef = useRef<GainNode | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasOriginalRef = useRef<HTMLCanvasElement>(null);
   const canvasReversedRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>();
   const streamRef = useRef<MediaStream | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const reversedBufferRef = useRef<AudioBuffer | null>(null);
   
   const { toast } = useToast();
 
@@ -243,13 +250,15 @@ export function AudioRecorder() {
 
       // Create reversed audio
       const reversedBuffer = reverseAudioBuffer(audioBuffer);
+      reversedBufferRef.current = reversedBuffer;
+      
       const reversedBlob = await audioBufferToBlob(reversedBuffer);
       const newReversedUrl = URL.createObjectURL(reversedBlob);
       
       // Clean up old audio element and URL
-      if (audioElementRef.current) {
-        audioElementRef.current.pause();
-        audioElementRef.current = null;
+      if (sourceNodeRef.current) {
+        sourceNodeRef.current.stop();
+        sourceNodeRef.current = null;
       }
       if (reversedAudioUrl) {
         URL.revokeObjectURL(reversedAudioUrl);
@@ -328,22 +337,65 @@ export function AudioRecorder() {
     ctx.closePath();
   };
 
+  const handleFileUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const validTypes = ['audio/wav', 'audio/mp3', 'audio/mpeg', 'audio/ogg', 'audio/webm', 'audio/m4a', 'audio/x-m4a'];
+    if (!validTypes.includes(file.type) && !file.name.match(/\.(wav|mp3|ogg|webm|m4a)$/i)) {
+      toast({
+        title: "Invalid file type",
+        description: "Please upload a WAV, MP3, OGG, M4A, or WebM audio file",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsProcessing(true);
+    toast({
+      title: "Processing audio file...",
+      description: `Reversing "${file.name}"`,
+    });
+
+    try {
+      await processAudio(file);
+    } finally {
+      setIsProcessing(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
+  };
+
   const togglePlayback = () => {
-    if (!reversedAudioUrl) return;
+    if (!reversedBufferRef.current) return;
 
-    if (!audioElementRef.current) {
-      audioElementRef.current = new Audio(reversedAudioUrl);
-      audioElementRef.current.playbackRate = playbackSpeed[0];
-      audioElementRef.current.onended = () => setIsPlaying(false);
+    if (!audioContextRef.current || audioContextRef.current.state === 'closed') {
+      audioContextRef.current = new AudioContext();
     }
 
-    if (isPlaying) {
-      audioElementRef.current.pause();
+    if (isPlaying && sourceNodeRef.current) {
+      sourceNodeRef.current.stop();
+      sourceNodeRef.current = null;
       setIsPlaying(false);
-    } else {
-      audioElementRef.current.play();
-      setIsPlaying(true);
+      return;
     }
+
+    const source = audioContextRef.current.createBufferSource();
+    source.buffer = reversedBufferRef.current;
+    
+    const playbackRate = playbackSpeed[0] * Math.pow(2, pitchShift[0] / 12);
+    source.playbackRate.value = playbackRate;
+
+    source.connect(audioContextRef.current.destination);
+    source.onended = () => {
+      setIsPlaying(false);
+      sourceNodeRef.current = null;
+    };
+
+    sourceNodeRef.current = source;
+    source.start();
+    setIsPlaying(true);
   };
 
   const downloadAudio = () => {
@@ -403,7 +455,13 @@ export function AudioRecorder() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="space-y-6">
+              <Tabs defaultValue="record" className="w-full">
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="record" data-testid="tab-record">Record</TabsTrigger>
+                  <TabsTrigger value="upload" data-testid="tab-upload">Upload File</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="record" className="space-y-6">
                   <div className="flex flex-col items-center gap-4 py-8">
                     <div
                       className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer ${
@@ -425,7 +483,6 @@ export function AudioRecorder() {
                     </p>
                   </div>
 
-                  {/* Live waveform during recording */}
                   {isRecording && (
                     <div>
                       <label className="text-sm font-medium mb-2 block">Live Recording</label>
@@ -436,7 +493,38 @@ export function AudioRecorder() {
                       />
                     </div>
                   )}
-              </div>
+                </TabsContent>
+
+                <TabsContent value="upload" className="space-y-6">
+                  <div className="flex flex-col items-center gap-4 py-8">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="audio/*,.wav,.mp3,.ogg,.webm,.m4a"
+                      onChange={handleFileUpload}
+                      className="hidden"
+                      data-testid="input-file-upload"
+                    />
+                    <div
+                      className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                        isProcessing
+                          ? "bg-muted animate-pulse"
+                          : "bg-primary hover-elevate active-elevate-2"
+                      }`}
+                      onClick={() => !isProcessing && fileInputRef.current?.click()}
+                      data-testid="button-upload-file"
+                    >
+                      <Upload className="h-10 w-10 text-primary-foreground" />
+                    </div>
+                    <p className="text-sm text-muted-foreground text-center">
+                      {isProcessing ? "Processing..." : "Click to upload an audio file"}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Supports WAV, MP3, OGG, M4A, WebM
+                    </p>
+                  </div>
+                </TabsContent>
+              </Tabs>
 
               {reversedAudioUrl && (
                 <div className="space-y-4">
@@ -468,16 +556,29 @@ export function AudioRecorder() {
                     </Button>
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium">Playback Speed: {playbackSpeed[0]}x</label>
-                    <Slider
-                      value={playbackSpeed}
-                      onValueChange={setPlaybackSpeed}
-                      min={0.5}
-                      max={2}
-                      step={0.1}
-                      data-testid="slider-playback-speed"
-                    />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Speed: {playbackSpeed[0]}x</label>
+                      <Slider
+                        value={playbackSpeed}
+                        onValueChange={setPlaybackSpeed}
+                        min={0.5}
+                        max={2}
+                        step={0.1}
+                        data-testid="slider-playback-speed"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Pitch: {pitchShift[0] > 0 ? '+' : ''}{pitchShift[0]} semitones</label>
+                      <Slider
+                        value={pitchShift}
+                        onValueChange={setPitchShift}
+                        min={-12}
+                        max={12}
+                        step={1}
+                        data-testid="slider-pitch-shift"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
