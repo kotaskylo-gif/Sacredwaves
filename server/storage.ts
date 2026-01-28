@@ -204,6 +204,187 @@ When reversed, the Hu sound reveals an implosive quality rather than explosive -
         category: "Modern Insights",
         order: 2,
       },
+      {
+        soundName: "Om (Aum)",
+        title: "Historical Origins of Om",
+        content: `The Om sound's documented history spans over 3,500 years:
+
+**Vedic Period (1500-500 BCE)**
+Om first appears in the Rigveda, humanity's oldest religious text. The syllable was considered so sacred that its true pronunciation was transmitted only orally from guru to student.
+
+**Upanishadic Philosophy (800-200 BCE)**
+The Mandukya Upanishad dedicates its entire text to analyzing Om, breaking it into A-U-M representing:
+- A: Waking consciousness (Vaishvanara)
+- U: Dream consciousness (Taijasa)  
+- M: Deep sleep (Prajna)
+- Silence after: Turiya, the transcendent fourth state
+
+**Spread Across Asia**
+Buddhist monks carried Om to Tibet (where it became the famous "Om Mani Padme Hum"), China, Japan, and Southeast Asia. Each culture added their own interpretations while preserving the core sound.
+
+**Modern Recognition**
+In 1857, Swami Vivekananda introduced Om to Western audiences at the Parliament of World Religions. Today, the symbol (ॐ) is recognized globally as representing spiritual practice.`,
+        category: "Historical Context",
+        order: 1,
+      },
+      {
+        soundName: "Hu",
+        title: "Sufi Origins and Cultural Journey",
+        content: `The Hu sound's journey through mystical Islam:
+
+**Pre-Islamic Roots**
+Some scholars trace Hu to ancient Semitic languages where "Huwa" (هو) means "He" - a pronoun used to refer to God without limiting the divine to any image or form.
+
+**Early Sufism (8th-9th Century)**
+The practice of chanting Hu emerged in the earliest Sufi circles of Basra and Baghdad. Sufi masters like Al-Hallaj used the sound in ecstatic states of divine union.
+
+**The Mevlevi Order (13th Century)**
+Rumi's Mevlevi dervishes incorporated Hu into their famous whirling ceremony (Sema). As they spin, the breath becomes a continuous Hu, symbolizing the soul's return to God.
+
+**Spread to Africa and Central Asia**
+Through trade routes and spiritual teachers, Hu practice spread to West Africa, where it merged with local traditions, and to Central Asia, where it influenced Turkic spiritual practices.
+
+**Contemporary Practice**
+Today, Hu is chanted across Sufi orders worldwide and has been adopted by various new spiritual movements as a universal divine sound.`,
+        category: "Historical Context",
+        order: 2,
+      },
+      {
+        soundName: "So Hum",
+        title: "The Vedic Science of Breath",
+        content: `Ancient Vedic seers (Rishis) developed sophisticated understanding of breath and sound:
+
+**The Discovery**
+Through deep meditation, Rishis noticed that breath itself makes a subtle sound: "So" on inhalation, "Hum" on exhalation. They calculated that we breathe approximately 21,600 times per day - meaning the So Hum mantra repeats naturally 21,600 times daily.
+
+**Ajapa Japa - The Effortless Mantra**
+So Hum is called "Ajapa Japa" (unrecited recitation) because it requires no effort - one simply becomes aware of what is already occurring. This makes it the most accessible meditation practice.
+
+**Yogic Physiology**
+In yogic anatomy, So Hum relates to the movement of prana (life force):
+- SO draws prana from the base of the spine upward
+- HUM releases stale energy downward and outward
+
+**Connection to Hamsa**
+Reversed, "So Hum" becomes "Hamsa" (हंस) - the mythical swan that can separate milk from water, symbolizing the soul's ability to discern the eternal from the temporary.
+
+**Modern Applications**
+Today, So Hum is used in clinical settings for stress reduction, with research showing significant decreases in anxiety and blood pressure among practitioners.`,
+        category: "Historical Context",
+        order: 3,
+      },
+      {
+        soundName: "Nam-myoho-renge-kyo",
+        title: "The Lotus Sutra's Journey",
+        content: `The path of this profound Buddhist chant through history:
+
+**Indian Origins (1st Century BCE)**
+The Lotus Sutra (Saddharma Pundarika Sutra) was composed in Sanskrit, teaching that all beings possess Buddha nature and can attain enlightenment.
+
+**Chinese Translation (406 CE)**
+Kumarajiva's elegant Chinese translation became the definitive version, titled "Miào Fǎ Lián Huá Jīng" - capturing both meaning and spiritual essence.
+
+**Nichiren's Revelation (1253 CE)**
+Japanese monk Nichiren declared that the title itself contains the essence of all Buddhist teachings. On April 28, 1253, he chanted "Nam-myoho-renge-kyo" at sunrise, establishing a new practice.
+
+**The Seven Characters**
+Each character carries layers of meaning:
+- Nam: Devotion, dedication
+- Myoho: The Mystic Law (beyond comprehension)
+- Renge: Lotus (simultaneous cause and effect)
+- Kyo: Sound, teaching, sutra
+
+**Global Spread (20th Century)**
+Through the Soka Gakkai lay Buddhist movement, this chant has spread to 192 countries, making it one of the most widely practiced mantras today.`,
+        category: "Historical Context",
+        order: 4,
+      },
+      {
+        soundName: "Shalom",
+        title: "Shalom in Ancient Hebrew Culture",
+        content: `The profound depth of the Hebrew concept of peace:
+
+**Biblical Origins**
+Shalom appears over 250 times in the Hebrew Bible, first in Genesis 15:15 when God promises Abraham he will "go to your fathers in peace."
+
+**Root Meaning**
+The root Sh-L-M (שלם) doesn't mean merely absence of conflict but:
+- Completeness and wholeness
+- Health and wellbeing  
+- Prosperity and abundance
+- Restoration and reconciliation
+
+**Temple Connections**
+King Solomon (Shlomo - שְׁלֹמֹה) bears a name derived from Shalom. His temple was built as a house of peace, where heaven and earth could meet in harmony.
+
+**Kabbalistic Interpretation**
+In Jewish mysticism, Shalom is one of the names of God, associated with the sefirah (emanation) of Yesod - the foundation that channels divine blessing into the world.
+
+**Daily Practice**
+Traditional Jews greet and part with "Shalom" - making peace both the opening and closing of every encounter. The full blessing "Shalom aleichem" (peace be upon you) has been set to music for centuries.
+
+**Universal Appeal**
+Today, Shalom transcends religious boundaries, recognized worldwide as a prayer for peace and human harmony.`,
+        category: "Historical Context",
+        order: 5,
+      },
+      {
+        soundName: "Amen",
+        title: "Amen Across Three Faiths",
+        content: `The remarkable journey of humanity's most universal sacred word:
+
+**Hebrew Origins (1400+ BCE)**
+Amen (אָמֵן) derives from the Hebrew root AMN meaning "to be firm, sure, established." Moses used it to seal covenants, and the people responded "Amen" to affirm their commitment.
+
+**Jewish Practice**
+In synagogue worship, "Amen" serves as congregational affirmation. The Talmud teaches that saying "Amen" with full intention opens the gates of Paradise.
+
+**Christian Adoption**
+Jesus frequently used "Amen, amen" (truly, truly) to emphasize teachings. The word appears 78 times in the Gospels. In Revelation, Christ is called "The Amen, the faithful and true witness."
+
+**Islamic Integration**
+"Ameen" (آمين) concludes every recitation of Al-Fatiha in Muslim prayer. The Prophet Muhammad taught that angels say "Ameen" in heaven when believers say it on earth.
+
+**Phonological Analysis**
+The sound structure is remarkably satisfying:
+- Opens with "A" - the first vowel, representing beginning
+- Closes with "M" and "N" - nasal consonants that resonate in the skull
+- Creates a complete vocal cycle: open → resonant closure
+
+**Contemporary Usage**
+Today, Amen closes prayers in churches, synagogues, and mosques - possibly making it the most frequently spoken sacred word in human history.`,
+        category: "Historical Context",
+        order: 6,
+      },
+      {
+        soundName: "Om (Aum)",
+        title: "Cross-Cultural Sound Parallels",
+        content: `Remarkably similar sacred sounds appear across unconnected cultures:
+
+**The Universal Hum**
+Many traditions independently discovered that prolonged vowel sounds with nasal closures create profound meditative states:
+- Sanskrit: Om (ॐ)
+- Hebrew: Shalom (שָׁלוֹם)
+- Latin: Amen (from Hebrew)
+- Tibetan: Om Mani Padme Hum (ཨོཾ་མ་ཎི་པདྨེ་ཧཱུྃ)
+
+**Australian Aboriginal**
+The didgeridoo produces a continuous "drone" remarkably similar to Om, used in ceremony for over 40,000 years.
+
+**Native American**
+Many tribes use sustained humming in healing ceremonies, with sounds that acoustically resemble Om.
+
+**African Traditions**
+The Mbuti Pygmies of Central Africa have polyphonic chanting that includes sustained vowel-nasal combinations.
+
+**Scientific Explanation**
+Researchers suggest that the human vocal tract naturally produces these sounds in states of relaxation, and their calming effects on the nervous system led different cultures to independently discover their sacred potential.
+
+**Implications for Reversed Sound**
+When these cross-cultural sounds are reversed, they often reveal similar harmonic structures - suggesting a universal acoustic template for sacred sound that transcends cultural boundaries.`,
+        category: "Modern Insights",
+        order: 3,
+      },
     ];
 
     // Map sound names to IDs and create teachings
