@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { HeroSection } from "@/components/hero-section";
 import { AudioRecorder } from "@/components/audio-recorder";
 import { SacredSoundsLibrary } from "@/components/sacred-sounds-library";
+import { GuidedMeditation } from "@/components/guided-meditation";
 import { EducationalSection } from "@/components/educational-section";
 import { Footer } from "@/components/footer";
 
@@ -32,6 +33,7 @@ export default function Home() {
           <AudioRecorder />
         </div>
         <SacredSoundsLibrary />
+        <GuidedMeditation />
         <div ref={teachingsRef}>
           <EducationalSection />
         </div>
